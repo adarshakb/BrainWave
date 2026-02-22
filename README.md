@@ -1,38 +1,34 @@
 # BrainWave
 
-A hobby Go project for experimenting with Fast Fourier Transform (FFT)-style signal analysis for brainwave data.
+A Go project for experimenting with FFT/DFT-style signal analysis for brainwave-like signals.
 
-## Status
-Work in progress, provided as-is.
-
-## Features
-- Baseline discrete Fourier transform (DFT) implementation in Go
-- Simple synthetic-signal demonstration
+## Modernized architecture
+- `internal/fft` — transform library (DFT, inverse DFT, magnitudes)
+- `cmd/brainwave` — CLI entrypoint
+- `go/fft.go` — legacy-compatible demo entrypoint
 
 ## Requirements
 - Go 1.22+
 
-## Quick start
+## Run
 ```bash
-go run ./go
+go run ./cmd/brainwave
 ```
 
-## Validate locally
+## Test
 ```bash
-go fmt ./...
 go test ./...
+go test -race ./...
 ```
 
-## Project layout
-- `go/fft.go` — CLI demo entrypoint + DFT helper
-- `go/fft_test.go` — unit tests for DFT behavior
+## Extras
+```bash
+# Benchmark
+go test -bench=. ./internal/fft
 
-## Security
-Do not commit private or sensitive data.
-See `SECURITY.md` for vulnerability reporting.
+# Optional fuzzing
+go test -fuzz=FuzzRoundTrip ./internal/fft
+```
 
-## Contributing
-See `CONTRIBUTING.md`.
-
-## License
-MIT — see `LICENSE`.
+## Notes
+This repo intentionally uses a straightforward O(n²) DFT implementation for clarity and educational value.
